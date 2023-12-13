@@ -61,7 +61,11 @@ This response is returned when the oAuth token is invalid.
 
 ``` json
 {
-    "message": "Unauthenticated."
+    "status": "ERROR",
+    "code": 401,
+    "data": {
+        "message": "Unauthenticated"
+    }
 }
 ```
 
@@ -71,17 +75,18 @@ This response is returned when some mandatory parameter is not sent or does not 
 
 ``` json
 {
-    "message": "The user field is required. (and 2 more errors)",
-    "errors": {
-        "user": [
-            "The user field is required."
-        ],
-        "username": [
-            "The username field is required."
-        ],
-        "password": [
-            "The password field is required."
-        ]
+    "status": "ERROR",
+    "code": 422,
+    "data": {
+        "message": "The given data was invalid",
+        "errors": {
+            "user": [
+                "The user field is required."
+            ],
+            "username": [
+                "The username field is required."
+            ]
+        }
     }
 }
 ```
