@@ -14,11 +14,9 @@ This endpoint allows deposits to be made to the user's account.
 ### Parameters
 |Name|Type|Mandatory|Description|
 |:--- |:---: |:---: |:--- |
-|client_account|integer|Yes|ID of the client account where the user is making the deposit.|
-|user_account|integer|No|ID of the account of the user from which you are making the deposit.|
-|date|string|Yes|Date the deposit was made.|
-|reference|string|Yes|Unique deposit reference.|
-|amount|double|Yes|Deposit amount.|
+|amount|float|Yes|Amount to be deposited by the user.|
+|payment_method|integer|Yes|Payment method ID obtained from the endpoint [List of payment methods](https://github.com/MixerGaming/Payments-API/wiki/2.-List-of-payment-methods).|
+|currency|string|Yes|Deposit currency ISO.|
 
 ### Request example
 
@@ -40,12 +38,11 @@ This response is returned when the credentials are correct.
     "status": "OK",
     "code": 200,
     "data": {
-        "user": {
+        "transaction": {
             "id": 1,
-            "external_user": "123456",
-            "username": "username",
-            "oauth_client_id": "1",
-            "email": "username@domain.com",
+            "amount": "10",
+            "currency_iso": "CLP",
+            "payment_method_id": "4",
             "updated_at": "2023-12-10T11:21:49.000000Z",
             "created_at": "2023-12-10T11:21:49.000000Z"
         }
@@ -61,7 +58,11 @@ This response is returned when the oAuth token is invalid.
 
 ``` json
 {
-    "message": "Unauthenticated."
+    "status": "ERROR",
+    "code": 401,
+    "data": {
+        "message": "Unauthenticated"
+    }
 }
 ```
 
@@ -71,17 +72,21 @@ This response is returned when some mandatory parameter is not sent or does not 
 
 ``` json
 {
-    "message": "The user field is required. (and 2 more errors)",
-    "errors": {
-        "user": [
-            "The user field is required."
-        ],
-        "username": [
-            "The username field is required."
-        ],
-        "password": [
-            "The password field is required."
-        ]
+    "status": "ERROR",
+    "code": 422,
+    "data": {
+        "message": "The given data was invalid",
+        "errors": {
+            "amount": [
+                "The amount field is required."
+            ],
+            "payment_method": [
+                "The payment method field is required."
+            ],
+            "currency": [
+                "The currency field is required."
+            ]
+        }
     }
 }
 ```
