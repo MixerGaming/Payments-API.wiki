@@ -23,13 +23,12 @@ This endpoint allows deposits to be made to the user's account.
 ### Request example
 
 ``` curlrc
-curl --location 'https://domain.com/api/users/store' \
+curl --location 'https://domain.com/api/transactions/credit' \
 --header 'Accept: application/json' \
 --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9' \
---form 'user="123456"' \
---form 'username="username"' \
---form 'password="e9cbb74a-a3df-44fd-a6c0-a6a4c5212c1f"' \
---form 'email="username@domain.com"'
+--form 'amount="10"' \
+--form 'payment_method="4"' \
+--form 'currency="CLP"'
 ```
 
 ### Correct response
