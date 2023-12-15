@@ -45,7 +45,8 @@ This response is returned when the credentials are correct.
             "payment_method_id": "4",
             "updated_at": "2023-12-10T11:21:49.000000Z",
             "created_at": "2023-12-10T11:21:49.000000Z"
-        }
+        },
+        "url": "https://paymentmethod.com"
     }
 }
 ```
